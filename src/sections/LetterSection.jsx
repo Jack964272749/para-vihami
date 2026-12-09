@@ -173,7 +173,7 @@ export default function LetterSection() {
                 </div>
 
                 <div className="relative">
-                  <div className="space-y-5 font-body text-[1.08rem] sm:text-[1.2rem] leading-[1.85] text-[#3F2F35]">
+                  <div className="space-y-5 font-body text-[1.18rem] sm:text-[1.25rem] leading-[1.85] text-[#3F2F35]">
                     {paragraphs.map((p, i) => (
                       <p key={i} className={i === 0 ? 'font-script text-3xl sm:text-4xl text-[#6A3445] mb-2' : ''} style={i === 0 ? { fontFamily: '"Great Vibes", cursive' } : undefined}>
                         {p}

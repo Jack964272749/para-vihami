@@ -65,7 +65,7 @@ export default function Memories() {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-white/10 pointer-events-none" />
                 </div>
-                <p className="mt-3 sm:mt-4 font-script text-[1.35rem] sm:text-[1.7rem] leading-none text-[#5A3A42] text-center px-1" style={{ fontFamily: '"Great Vibes", cursive' }}>
+                <p className="mt-3 sm:mt-4 font-script text-[1.35rem] sm:text-[1.7rem] leading-snug text-[#5A3A42] text-center px-1" style={{ fontFamily: '"Great Vibes", cursive' }}>
                   {item.caption}
                 </p>
               </div>

@@ -82,12 +82,10 @@ export default function App() {
     }
   }, [tracks.length])
 
-  // Sync source when track changes
-  useEffect(() => {
+  const syncAudioSource = useCallback((track) => {
     const audio = audioRef.current
-    if (!audio || !activeTrack) return
-    const nextSrc = asset(activeTrack.src)
-    // Avoid resetting if same
+    if (!audio || !track) return
+    const nextSrc = asset(track.src)
     const absoluteNext = new URL(nextSrc, window.location.href).href
     if (audio.src !== absoluteNext) {
       audio.src = nextSrc
@@ -96,7 +94,12 @@ export default function App() {
       setDuration(0)
       setAudioError(false)
     }
-  }, [activeTrack])
+  }, [])
+
+  // Sync source when track changes
+  useEffect(() => {
+    syncAudioSource(activeTrack)
+  }, [activeTrack, syncAudioSource])
 
   // Keep volume in sync
   useEffect(() => {
@@ -124,7 +127,7 @@ export default function App() {
     } catch {
       // Autoplay restrictions or missing file
       setIsPlaying(false)
-      setAudioError(true)
+      setAudioError(Boolean(audio.error))
     }
   }, [])
 
@@ -138,8 +141,14 @@ export default function App() {
   }, [isPlaying, pause, play])
 
   const nextTrack = useCallback(() => {
-    setCurrentTrack((i) => (i + 1) % tracks.length)
-  }, [tracks.length])
+    const nextIndex = (currentTrack + 1) % tracks.length
+    setCurrentTrack(nextIndex)
+    if (isPlaying && audioRef.current) {
+      syncAudioSource(tracks[nextIndex])
+      const p = audioRef.current.play()
+      if (p && typeof p.catch === 'function') p.catch(() => setIsPlaying(false))
+    }
+  }, [currentTrack, isPlaying, syncAudioSource, tracks])
 
   const prevTrack = useCallback(() => {
     const audio = audioRef.current
@@ -147,8 +156,14 @@ export default function App() {
       audio.currentTime = 0
       return
     }
-    setCurrentTrack((i) => (i - 1 + tracks.length) % tracks.length)
-  }, [tracks.length])
+    const prevIndex = (currentTrack - 1 + tracks.length) % tracks.length
+    setCurrentTrack(prevIndex)
+    if (isPlaying && audio) {
+      syncAudioSource(tracks[prevIndex])
+      const p = audio.play()
+      if (p && typeof p.catch === 'function') p.catch(() => setIsPlaying(false))
+    }
+  }, [currentTrack, isPlaying, syncAudioSource, tracks])
 
   const seek = useCallback((time) => {
     const audio = audioRef.current
@@ -160,14 +175,13 @@ export default function App() {
   const selectTrack = useCallback((index) => {
     setCurrentTrack(index)
     setIsPlaying(true)
-    // play will be triggered by effect + manual call below
-    setTimeout(() => {
-      const audio = audioRef.current
-      if (!audio) return
+    const audio = audioRef.current
+    if (audio && tracks[index]) {
+      syncAudioSource(tracks[index])
       const p = audio.play()
       if (p && typeof p.catch === 'function') p.catch(() => setIsPlaying(false))
-    }, 60)
-  }, [])
+    }
+  }, [syncAudioSource, tracks])
 
   const handleEnter = useCallback(async () => {
     setEntered(true)
