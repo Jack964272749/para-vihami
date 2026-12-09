@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { Heart, Smile, Eye, Sparkles, Sun, MessageCircleHeart, Home, Gift, Clock, Star, Coffee } from 'lucide-react'
+import { Heart, Smile, Eye, Sparkles, Sun, MessageCircleHeart, Home, Gift, Clock, Star, Music } from 'lucide-react'
 import SectionHeading from '../components/SectionHeading'
 import { loveContent } from '../data/loveContent'
 
@@ -16,6 +16,7 @@ const icons = {
   gift: Gift,
   clock: Clock,
   star: Star,
+  music: Music,
 }
 
 const accents = [
@@ -31,7 +32,7 @@ function ReasonCard({ item, index }) {
   const [open, setOpen] = useState(false)
   const Icon = icons[item.icon] || Heart
   const accent = accents[index % accents.length]
-  const rotations = [-1.2, 0.8, -0.5, 1, -0.8, 0.6, -1, 0.4, -0.6, 0.9, -0.3]
+  const rotations = [-1.2, 0.8, -0.5, 1, -0.8, 0.6, -1, 0.4, -0.6, 0.9, -0.3, 0.5]
   const rot = rotations[index % rotations.length]
 
   return (
