@@ -137,6 +137,14 @@ export const loveContent = {
     hint: "Dale play cuando quieras ponerte nostálgica conmigo.",
     tracks: [
       {
+        title: "Passengers Unknown",
+        artist: "Girls with Tattoos",
+        src: "/music/passengers-unknown.mp3",
+        cover: "",
+        externalUrl: "https://www.youtube.com/watch?v=vO04F-kEDA0",
+        platform: "YouTube",
+      },
+      {
         title: "The Reason",
         artist: "Hoobastank",
         src: "/music/the-reason.mp3",
@@ -166,14 +174,6 @@ export const loveContent = {
         src: "/music/babydoll.mp3",
         cover: "",
         externalUrl: "https://www.youtube.com/watch?v=nb8CnIo_-_A",
-        platform: "YouTube",
-      },
-      {
-        title: "Passengers Unknown",
-        artist: "Girls with Tattoos",
-        src: "/music/passengers-unknown.mp3",
-        cover: "",
-        externalUrl: "https://www.youtube.com/watch?v=vO04F-kEDA0",
         platform: "YouTube",
       },
       {
