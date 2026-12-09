@@ -26,7 +26,7 @@ Desde una piña colada y una partida de UNO, hasta nuestros 15 minutitos más, l
 
 ## ♡ Nuestro pequeño universo
 
-[Entra aquí, mi vida 🌻]([https://jack964272749.github.io/para-vihami/](https://jack964272749.github.io/para-vihami/?fresh=1))
+[Entra aquí, mi vida 🌻]([https://jack964272749.github.io/para-vihami/](https://jack964272749.github.io/para-vihami/?fresh=1)
 
 ---
 
