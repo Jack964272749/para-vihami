@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#171522"/>
+      <stop offset="100%" stop-color="#2B1D2A"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8EC5FF"/>
+      <stop offset="100%" stop-color="#F6C1D2"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <!-- soft room glow -->
+  <ellipse cx="400" cy="420" rx="280" ry="170" fill="#F4B8C5" opacity="0.08"/>
+  <!-- TV / screen -->
+  <rect x="150" y="220" width="500" height="300" rx="18" fill="#0F0E14" stroke="#3A3442" stroke-width="8"/>
+  <rect x="175" y="245" width="450" height="250" rx="8" fill="url(#screen)"/>
+  <!-- simple anime-like sky scene on screen -->
+  <circle cx="520" cy="320" r="34" fill="#FFE7A3" opacity="0.9"/>
+  <path d="M175 430 C260 390 320 420 390 400 C470 375 540 410 625 390 L625 495 L175 495 Z" fill="#7FA7D8" opacity="0.6"/>
+  <path d="M175 455 C250 430 340 455 420 440 C500 425 560 445 625 430 L625 495 L175 495 Z" fill="#5E84B8" opacity="0.7"/>
+  <!-- TV stand -->
+  <rect x="360" y="520" width="80" height="40" fill="#1A1820"/>
+  <rect x="300" y="555" width="200" height="14" rx="7" fill="#1A1820"/>
+  <!-- couch -->
+  <path d="M140 700 C150 640 220 620 280 640 L520 640 C580 620 650 640 660 700 L660 800 L140 800 Z" fill="#4A2A38"/>
+  <rect x="180" y="700" width="440" height="80" rx="16" fill="#5A3343"/>
+  <rect x="150" y="730" width="60" height="100" rx="20" fill="#4A2A38"/>
+  <rect x="590" y="730" width="60" height="100" rx="20" fill="#4A2A38"/>
+  <!-- blankets and cushions -->
+  <ellipse cx="330" cy="720" rx="60" ry="28" fill="#DDBB77" opacity="0.25"/>
+  <ellipse cx="470" cy="720" rx="60" ry="28" fill="#F4B8C5" opacity="0.18"/>
+  <!-- little hearts -->
+  <g fill="#F4B8C5" opacity="0.55">
+    <path d="M400 610c0-6 5-10 10-10 3 0 6 1 8 4 2-3 5-4 8-4 5 0 10 4 10 10 0 12-18 22-18 22s-18-10-18-22z"/>
+  </g>
+  <text x="400" y="940" font-family="Georgia,serif" font-size="28" fill="#F6E7D8" text-anchor="middle" opacity="0.8">la peli que no vimos</text>
+</svg>

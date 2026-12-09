@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1A2233"/>
+      <stop offset="100%" stop-color="#4A5568"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#sky)"/>
+  <!-- clouds -->
+  <g fill="#D7DEE8" opacity="0.18">
+    <ellipse cx="180" cy="180" rx="140" ry="50"/>
+    <ellipse cx="280" cy="170" rx="110" ry="45"/>
+    <ellipse cx="620" cy="240" rx="150" ry="55"/>
+  </g>
+  <!-- rain -->
+  <g stroke="#C9D7EA" stroke-width="2" stroke-linecap="round" opacity="0.55">
+    <line x1="120" y1="260" x2="100" y2="340"/><line x1="180" y1="300" x2="160" y2="380"/>
+    <line x1="260" y1="250" x2="240" y2="330"/><line x1="340" y1="320" x2="320" y2="400"/>
+    <line x1="420" y1="260" x2="400" y2="340"/><line x1="500" y1="310" x2="480" y2="390"/>
+    <line x1="580" y1="270" x2="560" y2="350"/><line x1="660" y1="330" x2="640" y2="410"/>
+    <line x1="720" y1="260" x2="700" y2="340"/><line x1="200" y1="430" x2="180" y2="510"/>
+    <line x1="360" y1="440" x2="340" y2="520"/><line x1="540" y1="430" x2="520" y2="510"/>
+    <line x1="700" y1="450" x2="680" y2="530"/>
+  </g>
+  <!-- umbrella -->
+  <path d="M220 610 C260 500 540 500 600 610 Z" fill="#7A2E45"/>
+  <path d="M220 610 C280 560 360 560 410 610 C460 560 540 560 600 610" fill="none" stroke="#F4D6DD" stroke-width="3" opacity="0.5"/>
+  <line x1="410" y1="610" x2="410" y2="760" stroke="#D8C7B5" stroke-width="8" stroke-linecap="round"/>
+  <path d="M410 760 C410 800 370 800 365 775" fill="none" stroke="#D8C7B5" stroke-width="8" stroke-linecap="round"/>
+  <!-- puddle reflection -->
+  <ellipse cx="400" cy="860" rx="220" ry="35" fill="#A8C0D8" opacity="0.12"/>
+  <g fill="#F4B8C5" opacity="0.65">
+    <circle cx="560" cy="700" r="3"/><circle cx="590" cy="740" r="2"/><circle cx="620" cy="690" r="2.5"/>
+  </g>
+  <text x="400" y="940" font-family="Georgia,serif" font-size="28" fill="#EEF3F8" text-anchor="middle" opacity="0.8">la lluvia y tú</text>
+</svg>

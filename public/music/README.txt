@@ -1,0 +1,1 @@
+# Coloca aquí tus canciones (mp3)\n\nArchivos sugeridos (según src/data/loveContent.js):\n- one-of-us.mp3\n- wish-you-were-here.mp3\n- the-reason.mp3\n- iris.mp3\n- yellow.mp3\n- kiss-me.mp3\n\nUsa solo archivos de audio que tengas permiso para usar.

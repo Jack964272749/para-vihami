@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2B1C16"/>
+      <stop offset="100%" stop-color="#120D10"/>
+    </linearGradient>
+    <radialGradient id="petalG" cx="50%" cy="35%" r="70%">
+      <stop offset="0%" stop-color="#FFE38A"/>
+      <stop offset="60%" stop-color="#F3C74F"/>
+      <stop offset="100%" stop-color="#D89A1E"/>
+    </radialGradient>
+    <radialGradient id="petalG2" cx="50%" cy="35%" r="70%">
+      <stop offset="0%" stop-color="#FFD86A"/>
+      <stop offset="100%" stop-color="#D08A12"/>
+    </radialGradient>
+    <radialGradient id="centerG" cx="35%" cy="35%" r="75%">
+      <stop offset="0%" stop-color="#7A4A2A"/>
+      <stop offset="45%" stop-color="#5A331B"/>
+      <stop offset="100%" stop-color="#2F1A10"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <ellipse cx="400" cy="420" rx="280" ry="240" fill="#DDBB77" opacity="0.08"/>
+  <!-- bouquet wrapper -->
+  <path d="M250 560 L400 860 L550 560 L500 520 L400 590 L300 520 Z" fill="#E8DCCB"/>
+  <path d="M280 575 L400 820 L520 575 L470 545 L400 600 L330 545 Z" fill="#F5EEE4"/>
+  <path d="M360 650 L400 860 L440 650" fill="none" stroke="#D9CBBB" stroke-width="2"/>
+  <!-- ribbon -->
+  <path d="M360 700 C380 730 420 730 440 700 C420 690 380 690 360 700 Z" fill="#A03D56"/>
+  <path d="M400 715 L370 790 L395 770 L400 800 L405 770 L430 790 Z" fill="#8E334A"/>
+  <!-- stems -->
+  <g stroke="#6E8B3D" stroke-width="8" stroke-linecap="round">
+    <line x1="350" y1="560" x2="320" y2="360"/>
+    <line x1="400" y1="580" x2="400" y2="320"/>
+    <line x1="450" y1="560" x2="480" y2="360"/>
+    <line x1="370" y1="560" x2="250" y2="420"/>
+    <line x1="430" y1="560" x2="550" y2="420"/>
+  </g>
+  <!-- leaves -->
+  <g fill="#6F8E45">
+    <ellipse cx="300" cy="470" rx="48" ry="18" transform="rotate(-35 300 470)"/>
+    <ellipse cx="500" cy="470" rx="48" ry="18" transform="rotate(35 500 470)"/>
+    <ellipse cx="350" cy="430" rx="44" ry="16" transform="rotate(-20 350 430)"/>
+    <ellipse cx="450" cy="430" rx="44" ry="16" transform="rotate(20 450 430)"/>
+  </g>
+  <!-- sunflowers -->
+  <g transform="translate(400 290)">
+    <g>
+      <g fill="url(#petalG2)"><ellipse cx="0" cy="-52" rx="12" ry="30" transform="rotate(11.25)"/><ellipse cx="0" cy="-52" rx="12" ry="30" transform="rotate(56.25)"/><ellipse cx="0" cy="-52" rx="12" ry="30" transform="rotate(101.25)"/><ellipse cx="0" cy="-52" rx="12" ry="30" transform="rotate(146.25)"/><ellipse cx="0" cy="-52" rx="12" ry="30" transform="rotate(191.25)"/><ellipse cx="0" cy="-52" rx="12" ry="30" transform="rotate(236.25)"/><ellipse cx="0" cy="-52" rx="12" ry="30" transform="rotate(281.25)"/><ellipse cx="0" cy="-52" rx="12" ry="30" transform="rotate(326.25)"/></g>
+      <g fill="url(#petalG)"><ellipse cx="0" cy="-54" rx="13" ry="32"/><ellipse cx="0" cy="-54" rx="13" ry="32" transform="rotate(45)"/><ellipse cx="0" cy="-54" rx="13" ry="32" transform="rotate(90)"/><ellipse cx="0" cy="-54" rx="13" ry="32" transform="rotate(135)"/><ellipse cx="0" cy="-54" rx="13" ry="32" transform="rotate(180)"/><ellipse cx="0" cy="-54" rx="13" ry="32" transform="rotate(225)"/><ellipse cx="0" cy="-54" rx="13" ry="32" transform="rotate(270)"/><ellipse cx="0" cy="-54" rx="13" ry="32" transform="rotate(315)"/></g>
+      <circle r="30" fill="url(#centerG)"/>
+    </g>
+  </g>
+  <g transform="translate(285 380) scale(0.78)">
+    <g fill="url(#petalG2)"><ellipse cx="0" cy="-52" rx="12" ry="30" transform="rotate(11.25)"/><ellipse cx="0" cy="-52" rx="12" ry="30" transform="rotate(56.25)"/><ellipse cx="0" cy="-52" rx="12" ry="30" transform="rotate(101.25)"/><ellipse cx="0" cy="-52" rx="12" ry="30" transform="rotate(146.25)"/><ellipse cx="0" cy="-52" rx="12" ry="30" transform="rotate(191.25)"/><ellipse cx="0" cy="-52" rx="12" ry="30" transform="rotate(236.25)"/><ellipse cx="0" cy="-52" rx="12" ry="30" transform="rotate(281.25)"/><ellipse cx="0" cy="-52" rx="12" ry="30" transform="rotate(326.25)"/></g>
+    <g fill="url(#petalG)"><ellipse cx="0" cy="-54" rx="13" ry="32"/><ellipse cx="0" cy="-54" rx="13" ry="32" transform="rotate(45)"/><ellipse cx="0" cy="-54" rx="13" ry="32" transform="rotate(90)"/><ellipse cx="0" cy="-54" rx="13" ry="32" transform="rotate(135)"/><ellipse cx="0" cy="-54" rx="13" ry="32" transform="rotate(180)"/><ellipse cx="0" cy="-54" rx="13" ry="32" transform="rotate(225)"/><ellipse cx="0" cy="-54" rx="13" ry="32" transform="rotate(270)"/><ellipse cx="0" cy="-54" rx="13" ry="32" transform="rotate(315)"/></g>
+    <circle r="30" fill="url(#centerG)"/>
+  </g>
+  <g transform="translate(515 385) scale(0.78)">
+    <g fill="url(#petalG2)"><ellipse cx="0" cy="-52" rx="12" ry="30" transform="rotate(11.25)"/><ellipse cx="0" cy="-52" rx="12" ry="30" transform="rotate(56.25)"/><ellipse cx="0" cy="-52" rx="12" ry="30" transform="rotate(101.25)"/><ellipse cx="0" cy="-52" rx="12" ry="30" transform="rotate(146.25)"/><ellipse cx="0" cy="-52" rx="12" ry="30" transform="rotate(191.25)"/><ellipse cx="0" cy="-52" rx="12" ry="30" transform="rotate(236.25)"/><ellipse cx="0" cy="-52" rx="12" ry="30" transform="rotate(281.25)"/><ellipse cx="0" cy="-52" rx="12" ry="30" transform="rotate(326.25)"/></g>
+    <g fill="url(#petalG)"><ellipse cx="0" cy="-54" rx="13" ry="32"/><ellipse cx="0" cy="-54" rx="13" ry="32" transform="rotate(45)"/><ellipse cx="0" cy="-54" rx="13" ry="32" transform="rotate(90)"/><ellipse cx="0" cy="-54" rx="13" ry="32" transform="rotate(135)"/><ellipse cx="0" cy="-54" rx="13" ry="32" transform="rotate(180)"/><ellipse cx="0" cy="-54" rx="13" ry="32" transform="rotate(225)"/><ellipse cx="0" cy="-54" rx="13" ry="32" transform="rotate(270)"/><ellipse cx="0" cy="-54" rx="13" ry="32" transform="rotate(315)"/></g>
+    <circle r="30" fill="url(#centerG)"/>
+  </g>
+  <text x="400" y="945" font-family="Georgia,serif" font-size="28" fill="#F6E7D8" text-anchor="middle" opacity="0.8">girasoles para ti</text>
+</svg>

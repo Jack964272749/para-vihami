@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3A1E2B"/>
+      <stop offset="100%" stop-color="#1A1218"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <ellipse cx="400" cy="500" rx="300" ry="220" fill="#DDBB77" opacity="0.06"/>
+  <!-- table -->
+  <rect x="80" y="620" width="640" height="40" rx="10" fill="#6B4330"/>
+  <rect x="140" y="660" width="28" height="180" rx="8" fill="#5A3728"/>
+  <rect x="632" y="660" width="28" height="180" rx="8" fill="#5A3728"/>
+  <!-- piña colada glass -->
+  <g transform="translate(260 420)">
+    <path d="M40 40 L70 210 Q100 250 130 250 Q160 250 190 210 L220 40 Z" fill="#F7E7B0" fill-opacity="0.18" stroke="#F2DCA8" stroke-width="3"/>
+    <path d="M65 120 L85 210 Q100 235 130 235 Q160 235 175 210 L195 120 Z" fill="#F3D46B" fill-opacity="0.55"/>
+    <rect x="126" y="250" width="8" height="90" fill="#E8D7C0"/>
+    <ellipse cx="130" cy="345" rx="52" ry="10" fill="#E8D7C0" opacity="0.9"/>
+    <!-- pineapple wedge -->
+    <path d="M165 60 L230 20 L235 90 Z" fill="#F6C84E"/>
+    <path d="M180 58 L220 32 L223 78 Z" fill="#FFE28A"/>
+    <!-- straw -->
+    <line x1="95" y1="30" x2="140" y2="170" stroke="#F4B8C5" stroke-width="6" stroke-linecap="round"/>
+    <line x1="145" y1="30" x2="125" y2="170" stroke="#F7F0E8" stroke-width="5" stroke-linecap="round"/>
+    <!-- cherry -->
+    <circle cx="150" cy="105" r="12" fill="#C84A5A"/>
+    <path d="M150 93 C155 75 170 68 180 60" fill="none" stroke="#7A8B4A" stroke-width="3"/>
+  </g>
+  <!-- UNO cards -->
+  <g transform="translate(470 470) rotate(12)">
+    <rect x="0" y="0" width="120" height="170" rx="12" fill="#1F6FB2" stroke="#F6F0E8" stroke-width="6"/>
+    <ellipse cx="60" cy="85" rx="45" ry="65" fill="#F2F2F2" opacity="0.15" transform="rotate(-25 60 85)"/>
+    <text x="60" y="102" font-family="Georgia,serif" font-size="56" font-weight="700" fill="#F7F2EA" text-anchor="middle">1</text>
+    <text x="18" y="34" font-family="Georgia,serif" font-size="20" fill="#F7F2EA">1</text>
+  </g>
+  <g transform="translate(560 500) rotate(-10)">
+    <rect x="0" y="0" width="120" height="170" rx="12" fill="#D45A4A" stroke="#F6F0E8" stroke-width="6"/>
+    <ellipse cx="60" cy="85" rx="45" ry="65" fill="#F2F2F2" opacity="0.15" transform="rotate(-25 60 85)"/>
+    <text x="60" y="102" font-family="Georgia,serif" font-size="52" font-weight="700" fill="#F7F2EA" text-anchor="middle">+2</text>
+  </g>
+  <g transform="translate(400 520) rotate(-2)">
+    <rect x="0" y="0" width="120" height="170" rx="12" fill="#2E8B57" stroke="#F6F0E8" stroke-width="6"/>
+    <ellipse cx="60" cy="85" rx="45" ry="65" fill="#F2F2F2" opacity="0.15" transform="rotate(-25 60 85)"/>
+    <text x="60" y="95" font-family="Georgia,serif" font-size="30" font-weight="700" fill="#F7F2EA" text-anchor="middle">UNO</text>
+  </g>
+  <text x="400" y="940" font-family="Georgia,serif" font-size="28" fill="#F6E7D8" text-anchor="middle" opacity="0.8">piña colada + UNO</text>
+</svg>

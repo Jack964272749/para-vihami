@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2A1830"/>
+      <stop offset="100%" stop-color="#7A4A5A"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="40%" r="40%">
+      <stop offset="0%" stop-color="#F6D9A8" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#F6D9A8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#sky)"/>
+  <ellipse cx="400" cy="380" rx="220" ry="180" fill="url(#glow)"/>
+  <g fill="#FFF6E8" opacity="0.8">
+    <circle cx="120" cy="120" r="2"/><circle cx="680" cy="160" r="1.8"/><circle cx="600" cy="90" r="2.5"/>
+    <circle cx="200" cy="220" r="1.5"/><circle cx="740" cy="300" r="1.6"/><circle cx="90" cy="340" r="1.2"/>
+  </g>
+  <!-- moon -->
+  <circle cx="560" cy="230" r="58" fill="#F8EBCF" opacity="0.9"/>
+  <circle cx="585" cy="215" r="48" fill="#5A3550" opacity="0.35"/>
+  <!-- hills -->
+  <path d="M0 720 C150 640 260 700 420 660 C560 620 650 680 800 620 L800 1000 L0 1000 Z" fill="#1D1420"/>
+  <path d="M0 800 C160 740 300 790 460 760 C620 730 700 760 800 730 L800 1000 L0 1000 Z" fill="#140E16"/>
+  <!-- two small silhouettes -->
+  <ellipse cx="355" cy="760" rx="18" ry="42" fill="#120B12"/>
+  <circle cx="355" cy="708" r="14" fill="#120B12"/>
+  <ellipse cx="405" cy="765" rx="17" ry="40" fill="#120B12"/>
+  <circle cx="405" cy="714" r="13" fill="#120B12"/>
+  <!-- little heart -->
+  <path d="M380 640c0-10 8-18 18-18 6 0 11 3 14 8 3-5 8-8 14-8 10 0 18 8 18 18 0 20-32 38-32 38s-32-18-32-38z" fill="#F4B8C5" opacity="0.75"/>
+  <text x="400" y="930" font-family="Georgia,serif" font-size="28" fill="#F6E7D8" text-anchor="middle" opacity="0.75">un ratito más</text>
+</svg>
