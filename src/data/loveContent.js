@@ -3,7 +3,7 @@ export const loveContent = {
     to: "Vihami",
     from: "Jack",
     /** Fecha de inicio (ISO). La hora usa la zona horaria de Lima/Perú (UTC-5). */
-    startDate: "2026-12-29T00:00:00-05:00",
+    startDate: "2026-11-29T00:00:00-05:00",
     timezone: "America/Lima",
   },
 
