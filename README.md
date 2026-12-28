@@ -38,4 +38,4 @@ No sé qué nos ofrecerá la vida, pero me hace mucha ilusión descubrirlo conti
 
 Con amor, Jack. ❤️
 
-*29.12.2026 — ∞*
+*29.11.2026 — ∞*

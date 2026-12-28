@@ -1,9 +1,43 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
+import { Heart, Sparkles } from 'lucide-react'
 import SectionHeading from '../components/SectionHeading'
 import { loveContent } from '../data/loveContent'
 
-function getCounterState(startDate) {
+function getDateParts(timestamp, timeZone) {
+  const formatter = new Intl.DateTimeFormat('en-CA', {
+    timeZone,
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  })
+  const parts = formatter.formatToParts(new Date(timestamp))
+  const pick = (type) => Number(parts.find((p) => p.type === type)?.value || 0)
+  return { year: pick('year'), month: pick('month'), day: pick('day') }
+}
+
+function getDaysInMonth(year, month) {
+  return new Date(Date.UTC(year, month, 0)).getUTCDate()
+}
+
+function getMilestone(startDate, now, timeZone) {
+  const startMs = new Date(startDate).getTime()
+  if (now < startMs) return { isAnniversary: false, months: 0 }
+
+  const start = getDateParts(startMs, timeZone)
+  const current = getDateParts(now, timeZone)
+  const monthsDiff = (current.year - start.year) * 12 + (current.month - start.month)
+  if (monthsDiff < 1) return { isAnniversary: false, months: 0 }
+
+  const lastDay = getDaysInMonth(current.year, current.month)
+  const targetDay = Math.min(start.day, lastDay)
+  return {
+    isAnniversary: current.day === targetDay,
+    months: monthsDiff,
+  }
+}
+
+function getCounterState(startDate, timeZone) {
   const start = new Date(startDate).getTime()
   const now = Date.now()
   const rawDiff = now - start
@@ -15,7 +49,26 @@ function getCounterState(startDate) {
   const hours = Math.floor((totalSeconds % (24 * 3600)) / 3600)
   const minutes = Math.floor((totalSeconds % 3600) / 60)
   const seconds = totalSeconds % 60
-  return { days, hours, minutes, seconds, isCountdown }
+  const milestone = getMilestone(startDate, now, timeZone)
+
+  return { days, hours, minutes, seconds, isCountdown, milestone }
+}
+
+function formatMilestoneHeading(months) {
+  if (months === 1) return loveContent.counter.firstMonthTitle
+  if (months % 12 === 0) {
+    const years = months / 12
+    return years === 1 ? '¡Feliz primer año, amor!' : `¡Feliz ${years}° aniversario, amor!`
+  }
+  return `¡Feliz ${months} meses, amor!`
+}
+
+function formatMilestoneBody(months) {
+  if (months === 1) return loveContent.counter.firstMonthMessage
+  if (months % 12 === 0) {
+    return 'Otro año juntitos coleccionando recuerdos, risas y momentitos bonitos.'
+  }
+  return `${months} meses eligiéndonos bonito. Gracias por seguir caminando a mi lado.`
 }
 
 function TimeBox({ value, label, highlight = false }) {
@@ -34,13 +87,14 @@ function TimeBox({ value, label, highlight = false }) {
 
 export default function LoveCounter() {
   const startDate = loveContent.couple.startDate
-  const [counter, setCounter] = useState(() => getCounterState(startDate))
+  const timezone = loveContent.couple.timezone || 'America/Lima'
+  const [counter, setCounter] = useState(() => getCounterState(startDate, timezone))
   const [starRevealed, setStarRevealed] = useState(false)
 
   useEffect(() => {
-    const id = setInterval(() => setCounter(getCounterState(startDate)), 1000)
+    const id = setInterval(() => setCounter(getCounterState(startDate, timezone)), 1000)
     return () => clearInterval(id)
-  }, [startDate])
+  }, [startDate, timezone])
 
   const items = [
     { label: loveContent.counter.labels.days, value: counter.days },
@@ -58,7 +112,7 @@ export default function LoveCounter() {
     : '...y contando cada segundito a tu lado.'
 
   return (
-    <section id="contador" className="relative py-20 sm:py-24 px-6 overflow-hidden">
+    <section id="contador" className="relative py-20 sm:py-24 px-5 sm:px-6 overflow-hidden">
       <div className="absolute inset-0 bg-gradient-to-b from-[#100C12] via-[#140E16] to-[#0F0B12]" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,rgba(84,28,50,0.35)_0%,transparent_60%)]" />
       <div className="absolute top-10 right-[10%] w-40 h-40 rounded-full bg-gold/5 blur-3xl pointer-events-none" />
@@ -67,7 +121,7 @@ export default function LoveCounter() {
       <button
         type="button"
         onClick={() => setStarRevealed((v) => !v)}
-        className="absolute top-10 left-[8%] text-gold/30 hover:text-gold/80 transition-colors p-3"
+        className="absolute top-8 left-[6%] flex h-11 w-11 items-center justify-center text-gold/30 hover:text-gold/80 transition-colors"
         aria-label="Una estrellita"
         title="✦"
       >
@@ -82,6 +136,28 @@ export default function LoveCounter() {
           title={title}
           subtitle={subtitle}
         />
+
+        {counter.milestone.isAnniversary && (
+          <motion.div
+            initial={{ opacity: 0, y: 12, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.7, ease: 'easeOut' }}
+            className="relative mx-auto mb-8 max-w-xl rounded-3xl border border-gold/40 bg-gradient-to-br from-wine/55 via-[#2A1420] to-[#1A0F17] px-6 py-6 text-center shadow-glow overflow-hidden"
+          >
+            <div className="absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-gold/80 to-transparent" />
+            <div className="flex items-center justify-center gap-2 text-gold mb-2">
+              <Sparkles size={16} />
+              <Heart size={16} className="fill-blush/70 text-blush" />
+              <Sparkles size={16} />
+            </div>
+            <p className="font-script text-3xl sm:text-4xl text-gold leading-snug" style={{ fontFamily: '"Great Vibes", cursive' }}>
+              {formatMilestoneHeading(counter.milestone.months)}
+            </p>
+            <p className="mt-2 font-body text-base sm:text-lg text-cream/85 leading-relaxed text-pretty">
+              {formatMilestoneBody(counter.milestone.months)}
+            </p>
+          </motion.div>
+        )}
 
         <motion.div
           className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 md:gap-5 max-w-3xl mx-auto"

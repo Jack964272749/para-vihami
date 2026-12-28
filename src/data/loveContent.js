@@ -26,6 +26,8 @@ export const loveContent = {
     countdownTitle: "Para nuestro aniversario",
     countdownMessage: "Cada segundo nos acerca a celebrar nuestro día juntitos.",
     countdownFooter: "...y contando cada segundito para abrazarte.",
+    firstMonthTitle: "¡Feliz primer mes, amor!",
+    firstMonthMessage: "Un mes entero de risas, abrazos y de elegirte todos los días. Gracias por ser mi personita favorita.",
     labels: {
       days: "Días",
       hours: "Horas",
