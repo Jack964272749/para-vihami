@@ -342,7 +342,7 @@ export default function App() {
           <LoveCounter />
           <Reasons />
           <Memories />
-          <VideosSection />
+          <VideosSection onVideoPlay={pause} />
           <MusicSection music={music} />
           <WishSection />
           <LetterSection />

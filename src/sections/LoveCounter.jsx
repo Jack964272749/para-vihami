@@ -3,17 +3,19 @@ import { motion } from 'framer-motion'
 import SectionHeading from '../components/SectionHeading'
 import { loveContent } from '../data/loveContent'
 
-function getElapsed(startDate) {
+function getCounterState(startDate) {
   const start = new Date(startDate).getTime()
   const now = Date.now()
-  const diff = Math.max(0, now - start)
+  const rawDiff = now - start
+  const isCountdown = rawDiff < 0
+  const diff = Math.abs(rawDiff)
 
   const totalSeconds = Math.floor(diff / 1000)
   const days = Math.floor(totalSeconds / (24 * 3600))
   const hours = Math.floor((totalSeconds % (24 * 3600)) / 3600)
   const minutes = Math.floor((totalSeconds % 3600) / 60)
   const seconds = totalSeconds % 60
-  return { days, hours, minutes, seconds }
+  return { days, hours, minutes, seconds, isCountdown }
 }
 
 function TimeBox({ value, label, highlight = false }) {
@@ -32,20 +34,28 @@ function TimeBox({ value, label, highlight = false }) {
 
 export default function LoveCounter() {
   const startDate = loveContent.couple.startDate
-  const [elapsed, setElapsed] = useState(() => getElapsed(startDate))
+  const [counter, setCounter] = useState(() => getCounterState(startDate))
   const [starRevealed, setStarRevealed] = useState(false)
 
   useEffect(() => {
-    const id = setInterval(() => setElapsed(getElapsed(startDate)), 1000)
+    const id = setInterval(() => setCounter(getCounterState(startDate)), 1000)
     return () => clearInterval(id)
   }, [startDate])
 
   const items = [
-    { label: loveContent.counter.labels.days, value: elapsed.days },
-    { label: loveContent.counter.labels.hours, value: elapsed.hours },
-    { label: loveContent.counter.labels.minutes, value: elapsed.minutes },
-    { label: loveContent.counter.labels.seconds, value: elapsed.seconds, highlight: true },
+    { label: loveContent.counter.labels.days, value: counter.days },
+    { label: loveContent.counter.labels.hours, value: counter.hours },
+    { label: loveContent.counter.labels.minutes, value: counter.minutes },
+    { label: loveContent.counter.labels.seconds, value: counter.seconds, highlight: true },
   ]
+
+  const isCountdown = counter.isCountdown
+  const eyebrow = isCountdown ? 'Falta poquito' : 'Nuestro tiempo'
+  const title = isCountdown ? loveContent.counter.countdownTitle : loveContent.counter.title
+  const subtitle = isCountdown ? loveContent.counter.countdownMessage : loveContent.counter.message
+  const footerLine = isCountdown
+    ? loveContent.counter.countdownFooter
+    : '...y contando cada segundito a tu lado.'
 
   return (
     <section id="contador" className="relative py-20 sm:py-24 px-6 overflow-hidden">
@@ -68,9 +78,9 @@ export default function LoveCounter() {
 
       <div className="relative z-10 max-w-5xl mx-auto">
         <SectionHeading
-          eyebrow="Nuestro tiempo"
-          title={loveContent.counter.title}
-          subtitle={loveContent.counter.message}
+          eyebrow={eyebrow}
+          title={title}
+          subtitle={subtitle}
         />
 
         <motion.div
@@ -93,7 +103,7 @@ export default function LoveCounter() {
           viewport={{ once: true }}
           transition={{ delay: 0.3, duration: 0.9 }}
         >
-          ...y contando cada segundito a tu lado.
+          {footerLine}
         </motion.p>
 
         {starRevealed && (

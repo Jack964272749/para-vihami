@@ -1,8 +1,11 @@
+import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { Film, Instagram, ExternalLink } from 'lucide-react'
+import { Film, Instagram, ExternalLink, ChevronDown, ChevronUp } from 'lucide-react'
 import SectionHeading from '../components/SectionHeading'
 import { loveContent } from '../data/loveContent'
 import { asset } from '../utils/asset'
+
+const INITIAL_VISIBLE = 6
 
 function resolveVideoSrc(item) {
   if (!item?.file) return ''
@@ -11,9 +14,13 @@ function resolveVideoSrc(item) {
   return asset(`/videos/${fileName}`)
 }
 
-export default function VideosSection() {
+export default function VideosSection({ onVideoPlay }) {
   const { title, subtitle, emptyMessage, instagramUrl, instagramLabel, items = [] } = loveContent.videos
   const validItems = items.filter((item) => item && item.file && item.file.trim())
+  const [showAll, setShowAll] = useState(false)
+
+  const visibleItems = showAll ? validItems : validItems.slice(0, INITIAL_VISIBLE)
+  const hiddenCount = Math.max(0, validItems.length - INITIAL_VISIBLE)
 
   return (
     <section className="relative py-20 sm:py-24 px-5 sm:px-6 overflow-hidden" id="videos">
@@ -44,37 +51,62 @@ export default function VideosSection() {
             </p>
           </motion.div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
-            {validItems.map((item, index) => (
-              <motion.article
-                key={`${item.file}-${index}`}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-30px' }}
-                transition={{ duration: 0.55, delay: (index % 3) * 0.06 }}
-                className="overflow-hidden rounded-2xl border border-gold/20 bg-white/[0.03] shadow-soft backdrop-blur-sm"
-              >
-                <div className="relative aspect-video bg-black/40">
-                  <video
-                    src={resolveVideoSrc(item)}
-                    preload="metadata"
-                    controls
-                    playsInline
-                    className="h-full w-full object-cover"
-                    aria-label={item.title}
-                  />
-                </div>
-                <div className="px-4 py-4 sm:px-5">
-                  <h3 className="font-display text-lg sm:text-xl text-cream leading-snug">
-                    {item.title}
-                  </h3>
-                </div>
-              </motion.article>
-            ))}
-          </div>
+          <>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+              {visibleItems.map((item, index) => (
+                <motion.article
+                  key={`${item.file}-${index}`}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: '-30px' }}
+                  transition={{ duration: 0.5, delay: (index % 3) * 0.05 }}
+                  className="overflow-hidden rounded-2xl border border-gold/20 bg-white/[0.03] shadow-soft backdrop-blur-sm"
+                >
+                  <div className="relative aspect-[4/5] bg-[#0B0910]">
+                    <video
+                      src={resolveVideoSrc(item)}
+                      preload="metadata"
+                      controls
+                      playsInline
+                      onPlay={() => onVideoPlay?.()}
+                      className="h-full w-full object-contain"
+                      aria-label={item.title}
+                    />
+                  </div>
+                  <div className="px-4 py-3.5 sm:px-5">
+                    <h3 className="font-display text-lg sm:text-xl text-cream leading-snug text-center">
+                      {item.title}
+                    </h3>
+                  </div>
+                </motion.article>
+              ))}
+            </div>
+
+            {hiddenCount > 0 && (
+              <div className="mt-8 flex justify-center">
+                <button
+                  type="button"
+                  onClick={() => setShowAll((prev) => !prev)}
+                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-gold/30 bg-white/[0.04] px-6 py-2.5 font-body text-base text-cream/90 transition-all hover:bg-white/[0.08] hover:border-gold/55"
+                >
+                  {showAll ? (
+                    <>
+                      <ChevronUp size={18} className="text-gold shrink-0" />
+                      <span>Mostrar menos videos</span>
+                    </>
+                  ) : (
+                    <>
+                      <ChevronDown size={18} className="text-gold shrink-0" />
+                      <span>Ver más videos ({hiddenCount} más)</span>
+                    </>
+                  )}
+                </button>
+              </div>
+            )}
+          </>
         )}
 
-        <div className="mt-10 flex justify-center">
+        <div className="mt-8 flex justify-center">
           <a
             href={instagramUrl}
             target="_blank"
