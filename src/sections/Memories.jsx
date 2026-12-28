@@ -114,7 +114,7 @@ export default function Memories() {
               <button
                 type="button"
                 onClick={close}
-                className="absolute -top-12 right-0 sm:top-0 sm:-right-14 h-10 w-10 rounded-full bg-white/10 border border-white/15 text-cream flex items-center justify-center hover:bg-white/20 transition-colors"
+                className="absolute -top-12 right-0 sm:top-0 sm:-right-14 h-11 w-11 rounded-full bg-white/10 border border-white/15 text-cream flex items-center justify-center hover:bg-white/20 transition-colors"
                 aria-label="Cerrar"
               >
                 <X size={20} />
@@ -122,7 +122,7 @@ export default function Memories() {
               <button
                 type="button"
                 onClick={prev}
-                className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-2 sm:-translate-x-14 h-10 w-10 rounded-full bg-white/10 border border-white/15 text-cream flex items-center justify-center hover:bg-white/20 transition-colors"
+                className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-1 sm:-translate-x-14 h-11 w-11 rounded-full bg-white/15 border border-white/20 text-cream flex items-center justify-center hover:bg-white/25 transition-colors"
                 aria-label="Anterior"
               >
                 <ChevronLeft size={20} />
@@ -130,7 +130,7 @@ export default function Memories() {
               <button
                 type="button"
                 onClick={next}
-                className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-2 sm:translate-x-14 h-10 w-10 rounded-full bg-white/10 border border-white/15 text-cream flex items-center justify-center hover:bg-white/20 transition-colors"
+                className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-1 sm:translate-x-14 h-11 w-11 rounded-full bg-white/15 border border-white/20 text-cream flex items-center justify-center hover:bg-white/25 transition-colors"
                 aria-label="Siguiente"
               >
                 <ChevronRight size={20} />

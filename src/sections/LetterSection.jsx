@@ -74,7 +74,7 @@ export default function LetterSection() {
           <button
             type="button"
             onClick={() => setHiddenNote((v) => !v)}
-            className="absolute -top-2 right-2 sm:right-8 z-20 w-16 h-10 rotate-6 bg-[#F3E8D8] rounded-sm shadow-md border border-[#E2D2BE] flex items-center justify-center hover:rotate-2 transition-transform"
+            className="absolute -top-2 right-2 sm:right-8 z-20 min-w-[68px] min-h-[44px] px-2 rotate-6 bg-[#F3E8D8] rounded-sm shadow-md border border-[#E2D2BE] flex items-center justify-center hover:rotate-2 transition-transform"
             aria-label="Una notita escondida"
             title="Una notita"
           >
@@ -204,7 +204,7 @@ export default function LetterSection() {
                   <button
                     type="button"
                     onClick={skip}
-                    className="font-body text-sm text-cream/55 hover:text-gold transition-colors underline underline-offset-4 decoration-white/20"
+                    className="inline-flex min-h-[44px] items-center px-3 font-body text-sm text-cream/65 hover:text-gold transition-colors underline underline-offset-4 decoration-white/20"
                   >
                     Saltar animación y leer todo
                   </button>

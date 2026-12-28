@@ -53,6 +53,14 @@ function Vinyl({ spinning, coverLabel }) {
   )
 }
 
+function hasPlayableSrc(track) {
+  return Boolean(track && typeof track.src === 'string' && track.src.trim())
+}
+
+function isExternalHttpUrl(url) {
+  return typeof url === 'string' && /^https?:\/\//i.test(url.trim())
+}
+
 export default function MusicSection({ music }) {
   const {
     tracks, currentTrack, activeTrack, isPlaying, currentTime, duration,
@@ -60,9 +68,12 @@ export default function MusicSection({ music }) {
   } = music
 
   const progress = duration > 0 ? (currentTime / duration) * 100 : 0
+  const activeHasAudio = hasPlayableSrc(activeTrack)
+  const activeExternalUrl = isExternalHttpUrl(activeTrack?.externalUrl) ? activeTrack.externalUrl.trim() : ''
+  const hasAnyPlayable = tracks.some(hasPlayableSrc)
 
   return (
-    <section className="relative py-20 sm:py-24 px-6 overflow-hidden" id="musica">
+    <section className="relative py-20 sm:py-24 px-5 sm:px-6 overflow-hidden" id="musica">
       <div className="absolute inset-0 bg-[#100C12]" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_30%_30%,rgba(84,28,50,0.35)_0%,transparent_45%)]" />
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_75%_70%,rgba(221,187,119,0.07)_0%,transparent_30%)]" />
@@ -88,7 +99,7 @@ export default function MusicSection({ music }) {
 
             {/* Progress */}
             <div className="mb-5">
-              <div className="relative h-5 flex items-center">
+              <div className="relative h-7 flex items-center">
                 <input
                   type="range"
                   min={0}
@@ -96,56 +107,76 @@ export default function MusicSection({ music }) {
                   step={0.1}
                   value={Math.min(currentTime, duration || 0)}
                   onChange={(e) => seek(Number(e.target.value))}
-                  className="range-gold w-full cursor-pointer"
+                  disabled={!activeHasAudio}
+                  className="range-gold w-full cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
                   aria-label="Progreso de la canción"
                   style={{
                     background: `linear-gradient(90deg, #DDBB77 ${progress}%, rgba(255,245,239,0.18) ${progress}%)`,
                   }}
                 />
               </div>
-              <div className="flex justify-between font-body text-xs text-cream/45 mt-1.5 tabular-nums">
+              <div className="flex justify-between font-body text-xs text-cream/45 mt-1 tabular-nums">
                 <span>{formatTime(currentTime)}</span>
                 <span>{duration > 0 ? formatTime(duration) : '--:--'}</span>
               </div>
-              {audioError && (
-                <p className="mt-3 font-body text-sm text-blush/80 leading-relaxed">
-                  No encontré el archivo de audio en <span className="text-cream/70">public/music/</span>. Puedes agregar el MP3 o abrir la canción en {activeTrack?.platform || 'una plataforma'}.
-                </p>
+              {(!activeHasAudio || audioError) && (
+                <div className="mt-3 flex flex-col sm:flex-row sm:items-center gap-3">
+                  <p className="font-body text-sm text-blush/85 leading-relaxed flex-1">
+                    {!activeHasAudio
+                      ? `Esta canción no tiene archivo local todavía. Puedes escucharla en ${activeTrack?.platform || 'YouTube'} o pasar a la siguiente.`
+                      : `No encontré el archivo de audio en public/music/. Puedes abrirla en ${activeTrack?.platform || 'YouTube'}.`}
+                  </p>
+                  {activeExternalUrl && (
+                    <a
+                      href={activeExternalUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-gold/35 bg-wine/50 px-4 py-2 font-body text-sm text-cream hover:bg-wine transition-colors shrink-0"
+                    >
+                      <ExternalLink size={15} className="text-gold" />
+                      Abrir en {activeTrack?.platform || 'YouTube'}
+                    </a>
+                  )}
+                </div>
               )}
             </div>
 
             {/* Controls */}
-            <div className="flex items-center gap-3 sm:gap-4 mb-6">
-              <button
-                type="button"
-                onClick={prevTrack}
-                className="h-11 w-11 rounded-full border border-white/10 bg-white/[0.03] text-cream/85 flex items-center justify-center hover:bg-white/[0.08] hover:border-gold/30 transition-all"
-                aria-label="Canción anterior"
-              >
-                <SkipBack size={18} />
-              </button>
-              <button
-                type="button"
-                onClick={togglePlay}
-                className="h-14 w-14 rounded-full bg-wine border border-gold/35 text-gold flex items-center justify-center hover:bg-[#6A2440] transition-colors shadow-glow"
-                aria-label={isPlaying ? 'Pausar' : 'Reproducir'}
-              >
-                {isPlaying ? <Pause size={22} /> : <Play size={22} className="ml-0.5" />}
-              </button>
-              <button
-                type="button"
-                onClick={nextTrack}
-                className="h-11 w-11 rounded-full border border-white/10 bg-white/[0.03] text-cream/85 flex items-center justify-center hover:bg-white/[0.08] hover:border-gold/30 transition-all"
-                aria-label="Siguiente canción"
-              >
-                <SkipForward size={18} />
-              </button>
+            <div className="flex flex-wrap items-center justify-between gap-y-4 gap-x-3 mb-6">
+              <div className="flex items-center gap-3 sm:gap-4 mx-auto sm:mx-0">
+                <button
+                  type="button"
+                  onClick={prevTrack}
+                  disabled={!hasAnyPlayable}
+                  className="h-11 w-11 rounded-full border border-white/10 bg-white/[0.03] text-cream/85 flex items-center justify-center hover:bg-white/[0.08] hover:border-gold/30 transition-all disabled:opacity-40 disabled:cursor-not-allowed"
+                  aria-label="Canción anterior"
+                >
+                  <SkipBack size={18} />
+                </button>
+                <button
+                  type="button"
+                  onClick={togglePlay}
+                  className="h-14 w-14 rounded-full bg-wine border border-gold/35 text-gold flex items-center justify-center hover:bg-[#6A2440] transition-colors shadow-glow"
+                  aria-label={isPlaying ? 'Pausar' : 'Reproducir'}
+                >
+                  {isPlaying ? <Pause size={22} /> : <Play size={22} className="ml-0.5" />}
+                </button>
+                <button
+                  type="button"
+                  onClick={nextTrack}
+                  disabled={!hasAnyPlayable}
+                  className="h-11 w-11 rounded-full border border-white/10 bg-white/[0.03] text-cream/85 flex items-center justify-center hover:bg-white/[0.08] hover:border-gold/30 transition-all disabled:opacity-40 disabled:cursor-not-allowed"
+                  aria-label="Siguiente canción"
+                >
+                  <SkipForward size={18} />
+                </button>
+              </div>
 
-              <div className="ml-auto flex items-center gap-2 min-w-0">
+              <div className="flex items-center justify-center sm:justify-end gap-2 w-full sm:w-auto sm:ml-auto min-w-0">
                 <button
                   type="button"
                   onClick={() => setVolume(volume > 0 ? 0 : 0.7)}
-                  className="text-cream/60 hover:text-gold transition-colors p-2"
+                  className="flex h-11 w-11 items-center justify-center text-cream/60 hover:text-gold transition-colors shrink-0"
                   aria-label={volume > 0 ? 'Silenciar' : 'Activar sonido'}
                 >
                   {volume > 0 ? <Volume2 size={18} /> : <VolumeX size={18} />}
@@ -157,7 +188,7 @@ export default function MusicSection({ music }) {
                   step={0.01}
                   value={volume}
                   onChange={(e) => setVolume(Number(e.target.value))}
-                  className="range-gold w-20 sm:w-24"
+                  className="range-gold w-28 sm:w-24"
                   aria-label="Volumen"
                   style={{
                     background: `linear-gradient(90deg, #DDBB77 ${volume * 100}%, rgba(255,245,239,0.18) ${volume * 100}%)`,
@@ -170,35 +201,46 @@ export default function MusicSection({ music }) {
             <div className="space-y-2">
               {tracks.map((track, index) => {
                 const active = index === currentTrack
+                const playable = hasPlayableSrc(track)
+                const externalUrl = isExternalHttpUrl(track.externalUrl) ? track.externalUrl.trim() : ''
                 return (
                   <div
-                    key={track.title}
-                    className={`flex items-center gap-3 rounded-xl px-3 py-2.5 transition-colors ${active ? 'bg-wine/30 border border-gold/20' : 'hover:bg-white/[0.03] border border-transparent'}`}
+                    key={`${track.artist}-${track.title}`}
+                    className={`flex items-center gap-2 rounded-xl px-2.5 sm:px-3 py-1.5 transition-colors ${active ? 'bg-wine/30 border border-gold/20' : 'hover:bg-white/[0.03] border border-transparent'}`}
                   >
                     <button
                       type="button"
                       onClick={() => selectTrack(index)}
-                      className="flex items-center gap-3 flex-1 min-w-0 text-left"
-                      aria-label={`Reproducir ${track.title}`}
+                      className="flex items-center gap-3 flex-1 min-w-0 min-h-[44px] py-1 text-left"
+                      aria-label={
+                        playable
+                          ? `Reproducir ${track.title}`
+                          : externalUrl
+                            ? `Abrir ${track.title} en ${track.platform || 'YouTube'}`
+                            : track.title
+                      }
                     >
-                      <span className={`w-7 h-7 rounded-full flex items-center justify-center text-xs shrink-0 ${active ? 'bg-gold/15 text-gold' : 'bg-white/[0.04] text-cream/45'}`}>
-                        {active && isPlaying ? <Music4 size={13} /> : index + 1}
+                      <span className={`w-8 h-8 rounded-full flex items-center justify-center text-xs shrink-0 ${active ? 'bg-gold/15 text-gold' : 'bg-white/[0.04] text-cream/45'}`}>
+                        {active && isPlaying ? <Music4 size={14} /> : index + 1}
                       </span>
                       <span className="min-w-0">
-                        <span className={`block font-body text-base truncate ${active ? 'text-cream' : 'text-cream/80'}`}>{track.title}</span>
-                        <span className="block font-body text-sm text-cream/45 truncate">{track.artist}</span>
+                        <span className={`block font-body text-base truncate ${active ? 'text-cream' : 'text-cream/85'}`}>{track.title}</span>
+                        <span className="block font-body text-sm text-cream/55 truncate">
+                          {track.artist}
+                          {!playable && externalUrl ? ` · ${track.platform || 'YouTube'}` : ''}
+                        </span>
                       </span>
                     </button>
-                    {track.externalUrl && (
+                    {externalUrl && (
                       <a
-                        href={track.externalUrl}
+                        href={externalUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="p-2 text-cream/35 hover:text-gold transition-colors shrink-0"
+                        className="flex h-11 w-11 items-center justify-center text-cream/45 hover:text-gold transition-colors shrink-0 rounded-full"
                         aria-label={`Abrir ${track.title} en ${track.platform || 'plataforma'}`}
                         title={`Abrir en ${track.platform || 'plataforma'}`}
                       >
-                        <ExternalLink size={15} />
+                        <ExternalLink size={16} />
                       </a>
                     )}
                   </div>

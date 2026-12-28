@@ -5,6 +5,7 @@ import Hero from './sections/Hero'
 import LoveCounter from './sections/LoveCounter'
 import Reasons from './sections/Reasons'
 import Memories from './sections/Memories'
+import VideosSection from './sections/VideosSection'
 import MusicSection from './sections/MusicSection'
 import WishSection from './sections/WishSection'
 import LetterSection from './sections/LetterSection'
@@ -16,10 +17,30 @@ import FloatingMusicButton from './components/FloatingMusicButton'
 import { loveContent } from './data/loveContent'
 import { asset } from './utils/asset'
 
+function hasPlayableSrc(track) {
+  return Boolean(track && typeof track.src === 'string' && track.src.trim())
+}
+
+function isExternalHttpUrl(url) {
+  return typeof url === 'string' && /^https?:\/\//i.test(url.trim())
+}
+
+function findPlayableIndex(tracks, startIndex, direction = 1) {
+  if (!tracks.length) return -1
+  for (let offset = 0; offset < tracks.length; offset++) {
+    const idx = (startIndex + offset * direction + tracks.length * 2) % tracks.length
+    if (hasPlayableSrc(tracks[idx])) return idx
+  }
+  return -1
+}
+
 export default function App() {
   const tracks = loveContent.music.tracks
   const [entered, setEntered] = useState(false)
-  const [currentTrack, setCurrentTrack] = useState(0)
+  const [currentTrack, setCurrentTrack] = useState(() => {
+    const firstPlayable = findPlayableIndex(tracks, 0, 1)
+    return firstPlayable >= 0 ? firstPlayable : 0
+  })
   const [isPlaying, setIsPlaying] = useState(false)
   const [currentTime, setCurrentTime] = useState(0)
   const [duration, setDuration] = useState(0)
@@ -27,8 +48,41 @@ export default function App() {
   const [audioReady, setAudioReady] = useState(false)
   const [audioError, setAudioError] = useState(false)
   const audioRef = useRef(null)
+  const currentTrackRef = useRef(currentTrack)
 
   const activeTrack = tracks[currentTrack]
+
+  useEffect(() => {
+    currentTrackRef.current = currentTrack
+  }, [currentTrack])
+
+  const syncAudioSource = useCallback((track) => {
+    const audio = audioRef.current
+    if (!audio) return false
+
+    if (!hasPlayableSrc(track)) {
+      audio.pause()
+      audio.removeAttribute('src')
+      audio.load()
+      setCurrentTime(0)
+      setDuration(0)
+      setAudioReady(false)
+      setAudioError(false)
+      return false
+    }
+
+    const nextSrc = asset(track.src.trim())
+    const absoluteNext = new URL(nextSrc, window.location.href).href
+    if (audio.src !== absoluteNext) {
+      audio.src = nextSrc
+      audio.load()
+      setCurrentTime(0)
+      setDuration(0)
+      setAudioReady(false)
+      setAudioError(false)
+    }
+    return true
+  }, [])
 
   // Create audio element once
   useEffect(() => {
@@ -44,17 +98,29 @@ export default function App() {
       setAudioError(false)
     }
     const onEnd = () => {
-      setCurrentTrack((i) => (i + 1) % tracks.length)
-      // keep playing the next track
-      setTimeout(() => {
-        const a = audioRef.current
-        if (!a) return
-        const p = a.play()
+      const nextIndex = findPlayableIndex(
+        tracks,
+        (currentTrackRef.current + 1) % tracks.length,
+        1
+      )
+      if (nextIndex === -1) {
+        setIsPlaying(false)
+        return
+      }
+      currentTrackRef.current = nextIndex
+      setCurrentTrack(nextIndex)
+      if (syncAudioSource(tracks[nextIndex])) {
+        const p = audio.play()
         if (p && typeof p.catch === 'function') p.catch(() => setIsPlaying(false))
-      }, 80)
+      }
     }
     const onError = () => {
-      // File may not exist yet; keep UI functional.
+      if (!audio.getAttribute('src')) {
+        setAudioReady(false)
+        setAudioError(false)
+        setIsPlaying(false)
+        return
+      }
       setAudioReady(false)
       setAudioError(true)
       setIsPlaying(false)
@@ -80,21 +146,7 @@ export default function App() {
       audio.removeEventListener('play', onPlay)
       audio.removeEventListener('pause', onPause)
     }
-  }, [tracks.length])
-
-  const syncAudioSource = useCallback((track) => {
-    const audio = audioRef.current
-    if (!audio || !track) return
-    const nextSrc = asset(track.src)
-    const absoluteNext = new URL(nextSrc, window.location.href).href
-    if (audio.src !== absoluteNext) {
-      audio.src = nextSrc
-      audio.load()
-      setCurrentTime(0)
-      setDuration(0)
-      setAudioError(false)
-    }
-  }, [])
+  }, [syncAudioSource, tracks])
 
   // Sync source when track changes
   useEffect(() => {
@@ -106,30 +158,38 @@ export default function App() {
     if (audioRef.current) audioRef.current.volume = volume
   }, [volume])
 
-  // When track changes while playing, auto-play new track
-  useEffect(() => {
-    const audio = audioRef.current
-    if (!audio) return
-    if (isPlaying) {
-      const p = audio.play()
-      if (p && typeof p.catch === 'function') p.catch(() => setIsPlaying(false))
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [currentTrack])
-
   const play = useCallback(async () => {
     const audio = audioRef.current
     if (!audio) return
+
+    let targetIndex = currentTrackRef.current
+    if (!hasPlayableSrc(tracks[targetIndex])) {
+      targetIndex = findPlayableIndex(tracks, (targetIndex + 1) % tracks.length, 1)
+      if (targetIndex === -1) {
+        if (isExternalHttpUrl(activeTrack?.externalUrl)) {
+          window.open(activeTrack.externalUrl.trim(), '_blank', 'noopener,noreferrer')
+        }
+        setIsPlaying(false)
+        return
+      }
+      currentTrackRef.current = targetIndex
+      setCurrentTrack(targetIndex)
+    }
+
+    if (!syncAudioSource(tracks[targetIndex])) {
+      setIsPlaying(false)
+      return
+    }
+
     try {
       await audio.play()
       setIsPlaying(true)
       setAudioError(false)
     } catch {
-      // Autoplay restrictions or missing file
       setIsPlaying(false)
       setAudioError(Boolean(audio.error))
     }
-  }, [])
+  }, [activeTrack, syncAudioSource, tracks])
 
   const pause = useCallback(() => {
     audioRef.current?.pause()
@@ -141,43 +201,69 @@ export default function App() {
   }, [isPlaying, pause, play])
 
   const nextTrack = useCallback(() => {
-    const nextIndex = (currentTrack + 1) % tracks.length
+    const nextIndex = findPlayableIndex(tracks, (currentTrackRef.current + 1) % tracks.length, 1)
+    if (nextIndex === -1) {
+      pause()
+      return
+    }
+    const shouldPlay = isPlaying
+    currentTrackRef.current = nextIndex
     setCurrentTrack(nextIndex)
-    if (isPlaying && audioRef.current) {
-      syncAudioSource(tracks[nextIndex])
+    if (syncAudioSource(tracks[nextIndex]) && shouldPlay && audioRef.current) {
       const p = audioRef.current.play()
       if (p && typeof p.catch === 'function') p.catch(() => setIsPlaying(false))
     }
-  }, [currentTrack, isPlaying, syncAudioSource, tracks])
+  }, [isPlaying, pause, syncAudioSource, tracks])
 
   const prevTrack = useCallback(() => {
     const audio = audioRef.current
-    if (audio && audio.currentTime > 3) {
+    if (audio && hasPlayableSrc(activeTrack) && audio.currentTime > 3) {
       audio.currentTime = 0
       return
     }
-    const prevIndex = (currentTrack - 1 + tracks.length) % tracks.length
+    const prevIndex = findPlayableIndex(
+      tracks,
+      (currentTrackRef.current - 1 + tracks.length) % tracks.length,
+      -1
+    )
+    if (prevIndex === -1) {
+      pause()
+      return
+    }
+    const shouldPlay = isPlaying
+    currentTrackRef.current = prevIndex
     setCurrentTrack(prevIndex)
-    if (isPlaying && audio) {
-      syncAudioSource(tracks[prevIndex])
+    if (syncAudioSource(tracks[prevIndex]) && shouldPlay && audio) {
       const p = audio.play()
       if (p && typeof p.catch === 'function') p.catch(() => setIsPlaying(false))
     }
-  }, [currentTrack, isPlaying, syncAudioSource, tracks])
+  }, [activeTrack, isPlaying, pause, syncAudioSource, tracks])
 
   const seek = useCallback((time) => {
     const audio = audioRef.current
-    if (!audio) return
+    if (!audio || !hasPlayableSrc(activeTrack)) return
     audio.currentTime = time
     setCurrentTime(time)
-  }, [])
+  }, [activeTrack])
 
   const selectTrack = useCallback((index) => {
+    const track = tracks[index]
+    if (!track) return
+
+    currentTrackRef.current = index
     setCurrentTrack(index)
-    setIsPlaying(true)
+
+    if (!hasPlayableSrc(track)) {
+      syncAudioSource(track)
+      setIsPlaying(false)
+      if (isExternalHttpUrl(track.externalUrl)) {
+        window.open(track.externalUrl.trim(), '_blank', 'noopener,noreferrer')
+      }
+      return
+    }
+
     const audio = audioRef.current
-    if (audio && tracks[index]) {
-      syncAudioSource(tracks[index])
+    if (audio && syncAudioSource(track)) {
       const p = audio.play()
       if (p && typeof p.catch === 'function') p.catch(() => setIsPlaying(false))
     }
@@ -185,19 +271,28 @@ export default function App() {
 
   const handleEnter = useCallback(async () => {
     setEntered(true)
-    // User gesture: try to start music softly.
     const audio = audioRef.current
-    if (audio) {
-      audio.volume = volume
-      try {
-        await audio.play()
-        setIsPlaying(true)
-      } catch {
-        // No local file yet or blocked; that's ok.
-        setIsPlaying(false)
-      }
+    if (!audio) return
+
+    const targetIndex = findPlayableIndex(tracks, 0, 1)
+    if (targetIndex === -1) {
+      setIsPlaying(false)
+      return
     }
-  }, [volume])
+
+    currentTrackRef.current = targetIndex
+    setCurrentTrack(targetIndex)
+    audio.volume = volume
+    syncAudioSource(tracks[targetIndex])
+
+    try {
+      await audio.play()
+      setIsPlaying(true)
+      setAudioError(false)
+    } catch {
+      setIsPlaying(false)
+    }
+  }, [syncAudioSource, tracks, volume])
 
   const music = useMemo(() => ({
     tracks,
@@ -232,7 +327,7 @@ export default function App() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 1.1, ease: 'easeOut' }}
-          className="relative"
+          className="relative overflow-x-hidden"
         >
           <motion.div
             className="pointer-events-none fixed inset-0 z-[60]"
@@ -247,6 +342,7 @@ export default function App() {
           <LoveCounter />
           <Reasons />
           <Memories />
+          <VideosSection />
           <MusicSection music={music} />
           <WishSection />
           <LetterSection />

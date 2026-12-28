@@ -17,6 +17,8 @@ Desde una piña colada y una partida de UNO, hasta nuestros 15 minutitos más, l
 
 ## 🎧 Nuestra música
 
+- Cae el sol — Airbag
+- Por mil noches — Airbag
 - Babydoll — Dominic Fike
 - Iris — Goo Goo Dolls
 - The Reason — Hoobastank
@@ -36,4 +38,4 @@ No sé qué nos ofrecerá la vida, pero me hace mucha ilusión descubrirlo conti
 
 Con amor, Jack. ❤️
 
-*29.11.2026 — ∞*
+*29.12.2026 — ∞*

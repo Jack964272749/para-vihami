@@ -3,7 +3,7 @@ export const loveContent = {
     to: "Vihami",
     from: "Jack",
     /** Fecha de inicio (ISO). La hora usa la zona horaria de Lima/Perú (UTC-5). */
-    startDate: "2026-11-29T00:00:00-05:00",
+    startDate: "2026-12-29T00:00:00-05:00",
     timezone: "America/Lima",
   },
 
@@ -136,11 +136,39 @@ export const loveContent = {
     ],
   },
 
+  videos: {
+    title: "Mis momentos en video",
+    subtitle: "Pedacitos de vida que me gusta guardar en movimiento.",
+    emptyMessage:
+      "Todavía estamos preparando estos videos. Mientras tanto, puedes pasar por mis destacados para ver más momentitos juntos.",
+    instagramUrl: "https://www.instagram.com/arescoronel.21/",
+    instagramLabel: "Ver mis destacados",
+    items: [
+      // Ejemplo: { title: "Nuestro primer paseo", file: "primer-paseo" }
+    ],
+  },
+
   music: {
     title: "Nuestra música",
     subtitle: "Hay canciones que dejaron de ser solo canciones desde que te conocí.",
     hint: "Dale play cuando quieras ponerte nostálgica conmigo.",
     tracks: [
+      {
+        title: "Cae el sol",
+        artist: "Airbag",
+        src: "/music/cae-el-sol.mp3",
+        cover: "",
+        externalUrl: "https://www.youtube.com/watch?v=FIR-hrPXxzA",
+        platform: "YouTube",
+      },
+      {
+        title: "Por mil noches",
+        artist: "Airbag",
+        src: "/music/por-mil-noches.mp3",
+        cover: "",
+        externalUrl: "https://www.youtube.com/watch?v=kdfkr1WEzIc",
+        platform: "YouTube",
+      },
       {
         title: "Passengers Unknown",
         artist: "Girls with Tattoos",

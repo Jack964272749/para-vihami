@@ -96,11 +96,11 @@ function CouponCard({ coupon, index }) {
             Con amor, Jack
           </p>
 
-          <div className="mt-auto flex items-center gap-2">
+          <div className="mt-auto flex flex-wrap items-center gap-2">
             <button
               type="button"
               onClick={handleShare}
-              className="inline-flex items-center gap-2 px-3 py-2 rounded-full bg-white/[0.06] border border-white/10 text-cream/80 text-sm font-body hover:bg-white/[0.1] transition-colors"
+              className="inline-flex min-h-[44px] items-center gap-2 px-3.5 py-2 rounded-full bg-white/[0.06] border border-white/10 text-cream/85 text-sm font-body hover:bg-white/[0.1] transition-colors"
               aria-label={`Compartir cupón ${coupon.title}`}
             >
               <Share2 size={14} />
@@ -109,7 +109,7 @@ function CouponCard({ coupon, index }) {
             <button
               type="button"
               onClick={handleCopy}
-              className="inline-flex items-center gap-2 px-3 py-2 rounded-full bg-white/[0.06] border border-white/10 text-cream/80 text-sm font-body hover:bg-white/[0.1] transition-colors"
+              className="inline-flex min-h-[44px] items-center gap-2 px-3.5 py-2 rounded-full bg-white/[0.06] border border-white/10 text-cream/85 text-sm font-body hover:bg-white/[0.1] transition-colors"
               aria-label={`Copiar cupón ${coupon.title}`}
             >
               {copied ? <Check size={14} className="text-gold" /> : <Copy size={14} />}
