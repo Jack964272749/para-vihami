@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import { Film, Instagram, ExternalLink, ChevronDown, ChevronUp } from 'lucide-react'
 import SectionHeading from '../components/SectionHeading'
@@ -11,7 +11,68 @@ function resolveVideoSrc(item) {
   if (!item?.file) return ''
   const cleanFile = item.file.trim().replace(/^\/+/, '')
   const fileName = cleanFile.toLowerCase().endsWith('.mp4') ? cleanFile : `${cleanFile}.mp4`
-  return asset(`/videos/${fileName}`)
+  const baseUrl = asset(`/videos/${fileName}`)
+  return item.poster ? baseUrl : `${baseUrl}#t=0.1`
+}
+
+function resolvePosterSrc(item) {
+  if (!item?.poster) return undefined
+  return asset(item.poster)
+}
+
+function VideoCard({ item, index, onVideoPlay }) {
+  const containerRef = useRef(null)
+  const [inView, setInView] = useState(false)
+
+  useEffect(() => {
+    const el = containerRef.current
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      setInView(true)
+      return
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setInView(true)
+          observer.disconnect()
+        }
+      },
+      { rootMargin: '250px' }
+    )
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
+
+  const poster = resolvePosterSrc(item)
+
+  return (
+    <motion.article
+      ref={containerRef}
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: '-30px' }}
+      transition={{ duration: 0.5, delay: (index % 3) * 0.05 }}
+      className="overflow-hidden rounded-2xl border border-gold/20 bg-white/[0.03] shadow-soft backdrop-blur-sm"
+    >
+      <div className="relative aspect-[9/16] bg-[#0B0910]">
+        <video
+          src={resolveVideoSrc(item)}
+          poster={poster}
+          preload={inView ? 'metadata' : 'none'}
+          controls
+          playsInline
+          onPlay={() => onVideoPlay?.()}
+          className="h-full w-full object-cover"
+          aria-label={item.title}
+        />
+      </div>
+      <div className="px-4 py-3.5 sm:px-5">
+        <h3 className="font-display text-lg sm:text-xl text-cream leading-snug text-center">
+          {item.title}
+        </h3>
+      </div>
+    </motion.article>
+  )
 }
 
 export default function VideosSection({ onVideoPlay }) {
@@ -54,31 +115,12 @@ export default function VideosSection({ onVideoPlay }) {
           <>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
               {visibleItems.map((item, index) => (
-                <motion.article
+                <VideoCard
                   key={`${item.file}-${index}`}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: '-30px' }}
-                  transition={{ duration: 0.5, delay: (index % 3) * 0.05 }}
-                  className="overflow-hidden rounded-2xl border border-gold/20 bg-white/[0.03] shadow-soft backdrop-blur-sm"
-                >
-                  <div className="relative aspect-[4/5] bg-[#0B0910]">
-                    <video
-                      src={resolveVideoSrc(item)}
-                      preload="metadata"
-                      controls
-                      playsInline
-                      onPlay={() => onVideoPlay?.()}
-                      className="h-full w-full object-contain"
-                      aria-label={item.title}
-                    />
-                  </div>
-                  <div className="px-4 py-3.5 sm:px-5">
-                    <h3 className="font-display text-lg sm:text-xl text-cream leading-snug text-center">
-                      {item.title}
-                    </h3>
-                  </div>
-                </motion.article>
+                  item={item}
+                  index={index}
+                  onVideoPlay={onVideoPlay}
+                />
               ))}
             </div>
 

@@ -14,6 +14,7 @@ import SurpriseMessages from './sections/SurpriseMessages'
 import LoveCoupons from './sections/LoveCoupons'
 import FinalSurprise from './sections/FinalSurprise'
 import FloatingMusicButton from './components/FloatingMusicButton'
+import QuickNav from './components/QuickNav'
 import { loveContent } from './data/loveContent'
 import { asset } from './utils/asset'
 
@@ -355,6 +356,7 @@ export default function App() {
               Hecho con mucho cariño por {loveContent.couple.from} para {loveContent.couple.to}.
             </p>
           </footer>
+          <QuickNav />
           <FloatingMusicButton music={music} />
         </motion.main>
       )}
